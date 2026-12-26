@@ -60,3 +60,12 @@ h1,h2,.brand,.stats strong{font-family:'Pixelify Sans',Montserrat,sans-serif}
 .game{position:relative;max-width:640px;margin:1.5rem auto}
 .game canvas{display:block;width:100%;aspect-ratio:2/1;background:var(--alt);border:4px solid var(--coral);touch-action:manipulation;cursor:crosshair}
 .game .btn{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;background:var(--coral)}
+
+.exp{max-width:860px;margin:0 auto;border-left:4px solid var(--coral)}
+.exp details{position:relative;margin:0 0 1rem 1.5rem;background:var(--alt)}
+.exp details::before{content:'';position:absolute;left:calc(-1.5rem - 8px);top:1.4rem;width:12px;height:12px;background:var(--coral)}
+.exp details[open]{outline:3px solid var(--coral)}
+.exp summary{cursor:pointer;padding:1rem 1.25rem;font-weight:700}
+.exp summary span{display:block;font-weight:400;font-size:.85rem;color:var(--mute)}
+.exp ul{list-style:square;padding:0 1.25rem 0 2.5rem;color:var(--mute);font-size:.9rem}
+.exp small{display:block;padding:.75rem 1.25rem 1rem;color:var(--coral);font-weight:600}

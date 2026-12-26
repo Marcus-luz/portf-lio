@@ -57,6 +57,27 @@ const stats = [[String(projects.length), 'projetos no portfólio'], ['7', 'ferra
 const falas = ['Oi! Clique em mim.', 'Já rodou os testes hoje?', 'Na minha máquina funciona.', 'Tem bug solto lá embaixo!'];
 const filtros = ['Todos', 'Python', 'React', 'JavaScript'];
 
+const experiences = [
+  { role: 'Desenvolvedor Full Stack Python e Analista de Testes', org: 'Secretaria Municipal de Saúde e UNIPAMPA', when: 'ago/2025 até o momento',
+    items: ['Arquitetei o RegulaAE, sistema web de regulação médica do SUS, com Arquitetura Hexagonal e máquina de estados.',
+      'Criei 83 testes automatizados, com 100% de cobertura nas 25 rotas privadas.',
+      'Construí o motor de regras que classifica o risco clínico em 4 níveis de prioridade.'],
+    techs: 'Python, Flask, Pytest, Docker' },
+  { role: 'Analista de Dados e Automação (OlharSUS Pampa)', org: 'Secretaria Municipal de Saúde e UNIPAMPA', when: 'ago/2025 até o momento',
+    items: ['Estruturei pipelines ETL em arquitetura Medallion sobre 864.546 registros do CNES e do Mais Médicos.',
+      'Criei indicadores, dashboards e mapas interativos para 9 municípios da microrregião do Pampa.'],
+    techs: 'Python, Pandas, DuckDB, Plotly' },
+  { role: 'Analista de Qualidade de Software (voluntário)', org: 'Codefólio, UNIPAMPA', when: 'ago/2025 a dez/2025',
+    items: ['Automatizei testes de ponta a ponta em 6 módulos, com mais de 20 requisitos e casos de teste.',
+      'Identifiquei requisitos não implementados e desvios de regras de negócio antes da produção.'],
+    techs: 'Java, Selenium, JUnit 5' },
+  { role: 'Residente em TIC, Desenvolvedor de Software Trainee', org: 'BRISA', when: 'mar/2025 a set/2025',
+    items: ['Desenvolvi 10 páginas do SEAC Gestão, plataforma de gestão financeira agrícola.',
+      'Protegi as 6 tabelas do banco com Row Level Security.',
+      'Automatizei testes de ponta a ponta de 6 módulos com Page Object Model.'],
+    techs: 'React, TypeScript, Supabase, Selenium' },
+];
+
 const Ext = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) =>
   <a href={href} className={className} target="_blank" rel="noreferrer">{children}</a>;
 
@@ -71,7 +92,7 @@ export default function App() {
         <a href="#home" className="brand">Marcus Araújo</a>
         <button aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>☰</button>
         <nav className={open ? 'open' : ''} onClick={() => setOpen(false)}>
-          <a href="#home">Início</a><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#jogo">Jogo</a><a href="#contato">Contato</a>
+          <a href="#home">Início</a><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#jogo">Jogo</a><a href="#contato">Contato</a>
         </nav>
       </header>
       <main>
@@ -97,6 +118,19 @@ export default function App() {
             <h2>Sobre mim</h2>
             <p>Sou graduando em Engenharia de Software na UNIPAMPA e bolsista de Iniciação Científica (CNPq) em Inteligência Artificial aplicada a roteamento de redes, em parceria com a UFRGS. Construo aplicações web com testes automatizados.</p>
             <div className="stats">{stats.map(([n, l]) => <div key={l}><strong>{n}</strong><span>{l}</span></div>)}</div>
+          </div>
+        </section>
+
+        <section id="experiencia" className="wrap">
+          <h2 className="center">Experiência</h2>
+          <div className="exp">
+            {experiences.map((x, i) => (
+              <details key={x.role} open={i === 0}>
+                <summary>{x.role}<span>{x.org}{x.when && `, ${x.when}`}</span></summary>
+                <ul>{x.items.map(t => <li key={t}>{t}</li>)}</ul>
+                <small>{x.techs}</small>
+              </details>
+            ))}
           </div>
         </section>
 
