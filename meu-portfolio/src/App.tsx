@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import foto from './imagens/avatar.webp';
 import pampatec from './imagens/pampatec.webp';
+import autotriage from './imagens/autotriage.webp';
 import { BugHunt } from './BugHunt';
 import churn from './imagens/churn.webp';
 import pet from './imagens/pet_saude.jpg';
@@ -21,6 +22,10 @@ const projects = [
   { id: 'pep', title: 'Portal de Editais PampaTec (PEP)', img: pampatec,
     desc: 'Digitaliza a seleção dos editais de incubação e associação do PampaTec, com perfis de Empreendedor, Gestor e Avaliador. Projeto em grupo, no qual atuei no desenvolvimento full stack e na gestão.',
     techs: ['React', 'NestJS', 'PostgreSQL', 'Docker', 'AWS EC2'], repo: `${GH}/Portal-de-Editais-PampaTec-PEP-` },
+  { id: 'autotriage', title: 'AutoTriage & Repro Factory', img: autotriage,
+    desc: 'Plataforma multiagente que tria relatos de bugs, barra duplicatas e gera testes E2E reproduzíveis em sandbox com Playwright. Um juiz de QA independente audita evidências reais sob travas anti-alucinação.',
+    techs: ['Python', 'FastAPI', 'LangGraph', 'FastMCP', 'Playwright', 'React', 'Docker'],
+    repo: `${GH}/autotriage-repro-factory` },
   { id: 'churn', title: 'Churn Radar', img: churn,
     desc: 'Copiloto de retenção para equipes comerciais. Um score determinístico (0 a 100) prioriza os produtores em risco antes que saiam, e a IA explica o resultado. Protótipo com dados simulados.',
     techs: ['Python', 'Servidor MCP', 'Groq', 'JavaScript', 'Pytest', 'Vercel'],
